@@ -6,7 +6,7 @@ pkgver="$(date -I | tr - .)"
 pkgrel="1"
 pkgdesc="Neovim plugin collection"
 arch=("x86_64")
-makedepends=("git" "neovim" "tree-sitter-cli" "tar" "curl" "make" "gcc" "cargo")
+makedepends=("git" "nvim" "tree-sitter-cli" "tar" "curl" "make" "gcc" "cargo")
 
 source=(
   "git+https://github.com/nvim-treesitter/nvim-treesitter"

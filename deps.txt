@@ -1,2 +1,3 @@
 cmake-language-server   cmake-format
+nvim-plugins-pd         nvim-pd
 zfs-linux-lts           zfs-utils

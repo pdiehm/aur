@@ -17,6 +17,7 @@ source=(
   "git+https://github.com/windwp/nvim-ts-autotag"
   "git+https://github.com/navarasu/onedark.nvim"
   "git+https://github.com/nvim-lualine/lualine.nvim"
+  "git+https://github.com/akinsho/bufferline.nvim"
   "git+https://github.com/lewis6991/gitsigns.nvim"
   "git+https://github.com/stevearc/oil.nvim"
   "git+https://github.com/nvim-telescope/telescope.nvim"

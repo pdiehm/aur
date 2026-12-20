@@ -1,54 +1,22 @@
 diff --git a/PKGBUILD b/PKGBUILD
-index b620197..f8af254 100644
+index b620197..d08c9fc 100644
 --- a/PKGBUILD
 +++ b/PKGBUILD
-@@ -60,6 +60,17 @@ sha512sums=('350ecd59a6a0c9368bb4560812c6b5691bc29a3c42e9e7c3c1f9fce36f3f8b62e8e
+@@ -60,6 +60,14 @@ sha512sums=('350ecd59a6a0c9368bb4560812c6b5691bc29a3c42e9e7c3c1f9fce36f3f8b62e8e
              '22662462c823de243599cdd3483e46ade4ab59b219e907468d34c18e584fe7477548e357ee2ce56bb098cf54b770b108a3511703dd486f0774a65c84af78f6aa'
              '3c6ee1e4646d09c164a2212f9e4d2f53158ff32911b0972e060a395a8d4685334574a7ede995a81680dcc0750cd3327a78beb7904a4bb326b2399d79a8b12d5e')
  
-+_pkgname="$pkgname"
-+pkgname="nvim-pd"
-+
 +source+=("pd.patch")
 +sha512sums+=("SKIP")
 +
 +prepare() {
-+  cd "$_pkgname"
++  cd "$pkgname"
 +  patch -p 1 < ../pd.patch
 +}
 +
  build() {
    local cmake_options=(
      -B build
-@@ -71,13 +82,13 @@ build() {
-     -W no-dev
-   )
- 
--  cd ${pkgname}
-+  cd ${_pkgname}
-   cmake "${cmake_options[@]}"
-   cmake --build build --verbose
- }
- 
- check() {
--  cd ${pkgname}
-+  cd ${_pkgname}
-   ./build/bin/nvim --version
-   ./build/bin/nvim --headless -u NONE -i NONE +q
- }
-@@ -86,10 +97,10 @@ package() {
-   install -Dm644 -t "${pkgdir}"/usr/share/libalpm/hooks/ nvimdoc.hook
-   install -Dt "${pkgdir}"/usr/share/libalpm/scripts/ nvimdoc
- 
--  cd ${pkgname}
-+  cd ${_pkgname}
-   DESTDIR="${pkgdir}" cmake --install build
- 
--  install -Dm644 LICENSE.txt -t "${pkgdir}"/usr/share/licenses/${pkgname}/
-+  install -Dm644 LICENSE.txt -t "${pkgdir}"/usr/share/licenses/${_pkgname}/
-   install -Dm644 runtime/nvim.desktop -t "${pkgdir}"/usr/share/applications/
-   install -Dm644 runtime/nvim.appdata.xml -t "${pkgdir}"/usr/share/metainfo/
-   install -Dm644 runtime/nvim.png -t "${pkgdir}"/usr/share/pixmaps/
 diff --git a/pd.patch b/pd.patch
 new file mode 100644
 index 0000000..160958f

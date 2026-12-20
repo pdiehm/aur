@@ -46,6 +46,11 @@ build() {
   start="$(date +%s)"
   if [[ -f $pkg.patch ]]; then patch -d "$pkg" -p 1 < "$pkg.patch"; fi
 
+  if ! grep -Eq "^(pkgname=\\(|pkgver.*\\{$)" "$pkg/PKGBUILD"; then
+    sed -Ei 's/^pkg(name|ver)=(.*)/org\1=\2/; s/(\$\{?)pkg(name|ver)/\1org\2/g' "$pkg/PKGBUILD"
+    echo "pkgname=$pkg pkgver=\${newver:-\$orgver}" >> "$pkg/PKGBUILD"
+  fi
+
   case "$pkg" in
     paru) makepkg --noconfirm --syncdeps --install --dir "$pkg" ;;
     *) paru --noconfirm --build --install "$pkg" ;;

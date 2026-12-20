@@ -1,33 +1,22 @@
 diff --git a/PKGBUILD b/PKGBUILD
-index f0b9234..54f749d 100644
+index f0b9234..f92fe50 100644
 --- a/PKGBUILD
 +++ b/PKGBUILD
-@@ -16,8 +16,14 @@ checkdepends=("shellcheck")
+@@ -16,8 +16,13 @@ checkdepends=("shellcheck")
  source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/v${pkgver}.tar.gz")
  b2sums=("524b10c7ba2ec9d6701370100d123e917d68f27a05e8d802030cfb5d5a205ba9aa3a070aaed863a76d4af0342a4d1d74c0aa4bbdf4f6e09bd3ea4128bd08ecbc")
  
-+_pkgver="$pkgver"
-+pkgver="$(date -I | tr - .)"
++newver="$(date -I | tr - .)"
 +source+=("pd.patch")
 +b2sums+=("SKIP")
 +
  prepare() {
--    cd ${pkgname}-${pkgver}
-+    cd ${pkgname}-${_pkgver}
+     cd ${pkgname}-${pkgver}
 +    patch -p 1 < ../pd.patch
  
      # GHC 9.6 doesn"t know about GHC2024 (remove when `ghc` gets updated)
      sed -i "s/GHC2024/GHC2021/" $pkgname.cabal
-@@ -26,7 +32,7 @@ prepare() {
- }
- 
- build() {
--    cd ${pkgname}-${pkgver}
-+    cd ${pkgname}-${_pkgver}
- 
-     gen-setup
-     runhaskell Setup configure -O \
-@@ -45,14 +51,8 @@ build() {
+@@ -45,12 +50,6 @@ build() {
      sed -i -r -e "s|ghc-pkg.*unregister[^ ]* |&"--force" |" unregister.sh
  }
  
@@ -38,11 +27,8 @@ index f0b9234..54f749d 100644
 -}
 -
  package() {
--    cd ${pkgname}-${pkgver}
-+    cd ${pkgname}-${_pkgver}
+     cd ${pkgname}-${pkgver}
  
-     install -Dm744 register.sh \
-         "${pkgdir}"/usr/share/haskell/register/${pkgname}.sh
 diff --git a/pd.patch b/pd.patch
 new file mode 100644
 index 0000000..6837dc8

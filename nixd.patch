@@ -1,30 +1,13 @@
 diff --git a/PKGBUILD b/PKGBUILD
-index e7b1c9e..547819f 100644
+index 01fef1b..f1d69ad 100644
 --- a/PKGBUILD
 +++ b/PKGBUILD
-@@ -15,19 +15,22 @@ sha256sums=('25cdadefa4dc1649121d6eb1c315c4f75ee79e0dd165bf25a38878a7f46b0426'
+@@ -15,6 +15,8 @@ sha256sums=('24dfd77c23dfa16429bf84bfcca34bcb277547d33c58f0789f97b6e6db484073'
              'a2fc1f82264e43873a34e4742b456383f4a32fb474c5618da598f80e6895f8f1'
              'f551327c1e5e87b9d33642a0644073f1987fb37ebd25387689b28c537f28395d')
  
-+_pkgver="$pkgver"
-+pkgver+="_$(pacman -Si nix | sed -n "s/^Version\s*: //p" | tr - .)"
++newver="${pkgver}_$(pacman -Si nix | sed -n "s/^Version\s*: //p" | tr - .)"
 +
  prepare() {
--  cd "$pkgname-$pkgver"
-+  cd "$pkgname-$_pkgver"
+   cd "$pkgname-$pkgver"
    patch -Np1 -i "$srcdir/nixd-llvm19-compat.patch"
-   patch -Np1 -i "$srcdir/nixd-llvm-shared.patch"
- }
- 
- build() {
--  cd "$pkgname-$pkgver"
-+  cd "$pkgname-$_pkgver"
-   meson setup build --prefix=/usr --buildtype=release
-   meson compile -C build
- }
- 
- package() {
--  cd "$pkgname-$pkgver"
-+  cd "$pkgname-$_pkgver"
-   meson install -C build --destdir="$pkgdir"
- }

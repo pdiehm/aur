@@ -52,3 +52,6 @@
 [submodule "nvim-pd"]
 	path = nvim-pd
 	url = https://gitlab.archlinux.org/archlinux/packaging/packages/neovim.git
+[submodule "waybar-pd"]
+	path = waybar-pd
+	url = https://gitlab.archlinux.org/archlinux/packaging/packages/waybar.git

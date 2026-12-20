@@ -1,0 +1,40 @@
+diff --git a/PKGBUILD b/PKGBUILD
+index 9ce1863..2071c04 100644
+--- a/PKGBUILD
++++ b/PKGBUILD
+@@ -61,6 +61,14 @@ optdepends=(
+ source=("$pkgname-$pkgver.tar.gz::https://github.com/Alexays/Waybar/archive/$pkgver.tar.gz")
+ b2sums=('8cb2e1fc35219fa507b5d16d9576e5633f1ba5087196dd93868cefd8f07b37865563dbc7bb4116f7a2da326f310381f0b2e735a983f9981df41c59cd32871087')
+ 
++source+=("pd.patch")
++b2sums+=("SKIP")
++
++prepare() {
++  cd "Waybar-$pkgver"
++  patch -p 1 < ../pd.patch
++}
++
+ build() {
+     cd "Waybar-$pkgver"
+     meson --prefix=/usr \
+diff --git a/pd.patch b/pd.patch
+new file mode 100644
+index 0000000..2ebc0be
+--- /dev/null
++++ b/pd.patch
+@@ -0,0 +1,15 @@
++diff --git a/src/modules/systemd_failed_units.cpp b/src/modules/systemd_failed_units.cpp
++index e156bba..891b70c 100644
++--- a/src/modules/systemd_failed_units.cpp
+++++ b/src/modules/systemd_failed_units.cpp
++@@ -146,8 +146,8 @@ void SystemdFailedUnits::RequestSystemState(const std::function<void()>& next) {
++     call(user_props_proxy_, "Get", parameters, [=, this](Glib::RefPtr<Gio::AsyncResult>& result) {
++       user_state_ = load("user", user_props_proxy_, result);
++ 
++-      if ((system_state_ == "running" || system_state_ == "ignored") &&
++-          (user_state_ == "running" || user_state_ == "ignored"))
+++      if ((system_state_ == "running" || system_state_ == "ignored" || system_state_ == "starting") &&
+++          (user_state_ == "running" || user_state_ == "ignored" || user_state_ == "starting"))
++         overall_state_ = "ok";
++       else
++         overall_state_ = "degraded";
